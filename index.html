@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CruelShip - Boutique Privée</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">  
+            <div class="logo">CruelShip</div>
+            <div class="search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Rechercher des produits..." id="searchInput">
+            </div>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="openModal('login')">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
+                </button>
+                <button class="btn btn-primary" onclick="openModal('register')">
+                    <i class="fas fa-user-plus"></i> S'inscrire
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="categories">
+                <button class="category-btn active" data-category="vetement">
+                    <i class="fas fa-tshirt"></i> Vêtements
+                </button>
+                <button class="category-btn" data-category="electronique">
+                    <i class="fas fa-laptop"></i> Électronique
+                </button>
+                <button class="category-btn" data-category="divertissement">
+                    <i class="fas fa-gamepad"></i> Divertissement
+                </button>
+                <button class="category-btn" data-category="maison">
+                    <i class="fas fa-home"></i> Maison
+                </button>
+                <button class="category-btn" data-category="sport">
+                    <i class="fas fa-dumbbell"></i> Sport
+                </button>
+            </div>
+            <div class="subcategories" id="subcategories-vetement">
+                <button class="subcategory-btn" data-subcategory="tshirt">T-shirt</button>
+                <button class="subcategory-btn" data-subcategory="pantalon">Pantalon</button>
+                <button class="subcategory-btn" data-subcategory="pull">Pull</button>
+                <button class="subcategory-btn" data-subcategory="sous-vetement">Sous-vêtements</button>
+                <button class="subcategory-btn" data-subcategory="manteau">Manteau</button>
+                <button class="subcategory-btn" data-subcategory="maillot-bain">Maillot de bain</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="hero">
+            <h1>Bienvenue sur CruelShip</h1>
+            <p>Découvrez notre sélection exclusive de produits</p>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Produits générés dynamiquement -->
+        </div>
+    </main>
+
+    <!-- Floating Add Button -->
+    <button class="add-product-btn" onclick="openModal('add-product')" title="Ajouter un produit">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+                <button class="close-modal" onclick="closeModal('login')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email ou Téléphone</label>
+                    <input type="text" id="loginIdentifiant" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none;" onclick="openModal('register'); closeModal('login'); return false;">Pas de compte ? S'inscrire</a>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Inscription</h2>
+                <button class="close-modal" onclick="closeModal('register')">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" id="registerNom" required>
+                </div>
+                <div class="form-group">
+                    <label>Prénom *</label>
+                    <input type="text" id="registerPrenom" required>
+                </div>
+                <div class="form-group">
+                    <label>Date de naissance *</label>
+                    <input type="date" id="registerDateNaissance" required>
+                </div>
+                <div class="form-group">
+                    <label>Email valide *</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone (10 chiffres) *</label>
+                    <input type="tel" id="registerTelephone" pattern="[0-9]{10}" title="10 chiffres requis" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe (6+ caractères) *</label>
+                    <input type="password" id="registerPassword" minlength="6" required>
+                </div>
+                <div class="form-group">
+                    <label>Pseudo (nom d'affichage) *</label>
+                    <input type="text" id="registerPseudo" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    S'inscrire
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> Ajouter un produit</h2>
+                <button class="close-modal" onclick="closeModal('add-product')">&times;</button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>Nom du produit *</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix (€) *</label>
+                    <input type="number" id="productPrice" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Catégorie *</label>
+                    <select id="productCategory" required onchange="toggleSubcategory()">
+                        <option value="">Choisir une catégorie</option>
+                        <option value="vetement">Vêtements</option>
+                        <option value="electronique">Électronique</option>
+                        <option value="divertissement">Divertissement</option>
+                        <option value="maison">Maison</option>
+                        <option value="sport">Sport</option>
+                    </select>
+                </div>
+                <div class="form-group" id="subcategoryGroup" style="display: none;">
+                    <label>Sous-catégorie (Vêtements uniquement)</label>
+                    <select id="productSubcategory">
+                        <option value="">Aucune</option>
+                        <option value="tshirt">T-shirt</option>
+                        <option value="pantalon">Pantalon</option>
+                        <option value="pull">Pull</option>
+                        <option value="sous-vetement">Sous-vêtements</option>
+                        <option value="manteau">Manteau</option>
+                        <option value="maillot-bain">Maillot de bain</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Images (max 6)</label>
+                    <div class="image-upload" onclick="document.getElementById('productImages').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem;"></i>
+                        <p>Cliquer pour ajouter des images</p>
+                        <div id="imagePreviews"></div>
+                    </div>
+                    <input type="file" id="productImages" multiple accept="image/*" style="display: none;" onchange="previewImages(event)">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> Ajouter le produit
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CruelShip</h3>
+                <p>Votre boutique privée préférée</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> cruellagency.cr@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 4 square Andrée Lichtenberger</p>
+            </div>
+            <div class="footer-section">
+                <h3>Catégories</h3>
+                <p>Vêtements • Électronique</p>
+                <p>Divertissement • Maison</p>
+                <p>Sport</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CruelShip. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
